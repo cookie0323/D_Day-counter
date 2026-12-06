@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D_DAY카운터</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <section id="list-screen">
+      <header class="top">
+        <div>
+          <h1>D_DAY카운터</h1>
+          <p id="today" class="sub"></p>
+        </div>
+        <button id="open-form" class="fab" type="button" aria-label="일정 추가">+</button>
+      </header>
+
+      <div id="list"></div>
+      <p class="note">지난 일정은 자동으로 삭제돼요</p>
+    </section>
+
+    <section id="form-screen" hidden>
+      <header class="form-top">
+        <button id="close-form" class="back" type="button" aria-label="뒤로">&#8249;</button>
+        <h2>새 D-Day 만들기</h2>
+      </header>
+
+      <div class="panel">
+        <label for="title">제목</label>
+        <input id="title" type="text" maxlength="40" placeholder="팀 프로젝트 마감" autocomplete="off">
+
+        <label for="date">날짜</label>
+        <div class="row">
+          <input id="date" type="text" placeholder="2026.12.12 또는 12월 12일" autocomplete="off">
+          <button id="mic" class="mic" type="button" aria-label="음성으로 입력">마이크</button>
+        </div>
+        <p id="date-hint" class="hint">직접 입력하거나 마이크를 눌러 말해 주세요. 입력하면 남은 일수가 표시돼요.</p>
+
+        <label for="memo">상세 내용</label>
+        <textarea id="memo" maxlength="200" placeholder="발표 자료 최종 점검"></textarea>
+
+        <label id="stars-label">중요도</label>
+        <div id="stars" class="stars" role="radiogroup" aria-labelledby="stars-label"></div>
+
+        <label id="colors-label">카드 색상</label>
+        <div id="colors" class="colors" role="radiogroup" aria-labelledby="colors-label"></div>
+
+        <p id="error" class="error" role="alert"></p>
+        <button id="save" class="save" type="button">저장</button>
+      </div>
+    </section>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
